@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neha Kumari Sah - Interactive Portfolio</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+    section { margin-bottom: 30px; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h1, h2 { color: #007acc; }
+    button { margin-top: 5px; margin-right: 5px; padding: 8px 12px; cursor: pointer; }
+    #container p, #remContainer p { margin: 5px 0; padding: 5px; background: #eaeaea; border-radius: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>Neha Kumari Sah - Interactive Portfolio</h1>
+
+<!-- Personal Info -->
+<section>
+    <h2>About Me</h2>
+    <p>Name: <strong>Neha Kumari Sah</strong></p>
+    <p>Email: <a href="mailto:nehakumarisah@gmail.com">nehakumarisah@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/nehakumarisah" target="_blank">github.com/nehakumarisah</a></p>
+    <p>Location: Nepal</p>
+    <p>Skills: HTML, CSS, JavaScript, Python, Django, MySQL</p>
+</section>
+
+<!-- Projects -->
+<section>
+    <h2>Projects</h2>
+    <ul>
+        <li>Portfolio Website</li>
+        <li>To-Do List App</li>
+        <li>Student Management System (Django)</li>
+    </ul>
+</section>
+
+<!-- TASK 1: Read Text -->
+<section>
+    <h2>Task 1: Read Text</h2>
+    <p id="message">Welcome to my Interactive Portfolio</p>
+    <button id="readBtn">Read Text</button>
+</section>
+
+<!-- TASK 2: Change Text Dynamically -->
+<section>
+    <h2>Task 2: Change Text Dynamically</h2>
+    <h2 id="title">Original Title</h2>
+    <button id="changeBtn">Change</button>
+</section>
+
+<!-- TASK 3: Change Style -->
+<section>
+    <h2>Task 3: Change Style</h2>
+    <p id="para">Style me!</p>
+    <button id="styleBtn">Apply Style</button>
+</section>
+
+<!-- TASK 4: Show / Hide Element -->
+<section>
+    <h2>Task 4: Show / Hide Element</h2>
+    <div id="box" style="padding: 10px; background:#007acc; color:white; width:180px;">I am visible</div>
+    <button id="toggleBtn">Toggle</button>
+</section>
+
+<!-- TASK 5: Create Element Dynamically -->
+<section>
+    <h2>Task 5: Create Element Dynamically</h2>
+    <button id="addBtn">Add Paragraph</button>
+    <div id="container"></div>
+</section>
+
+<!-- TASK 6: Remove Element on Click -->
+<section>
+    <h2>Task 6: Remove Element on Click</h2>
+    <button id="addRemBtn">Add Removable Paragraph</button>
+    <div id="remContainer"></div>
+</section>
+
+<!-- TASK 7: Input → Output -->
+<section>
+    <h2>Task 7: Input → Output</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button id="showName">Show</button>
+    <p id="output"></p>
+</section>
+
+<!-- TASK 8: Counter App -->
+<section>
+    <h2>Task 8: Counter App</h2>
+    <button id="minus">-</button>
+    <span id="count">0</span>
+    <button id="plus">+</button>
+</section>
+
+<script>
+$(document).ready(function(){
+
+    // TASK 1: Read Text
+    $("#readBtn").click(function() {
+        const text = $("#message").text();
+        alert(text);
+    });
+
+    // TASK 2: Change Text Dynamically
+    $("#changeBtn").click(function() {
+        $("#title").text("Updated Portfolio Title");
+    });
+
+    // TASK 3: Change Style
+    $("#styleBtn").click(function() {
+        $("#para").css({
+            color: "blue",
+            fontSize: "20px",
+            fontWeight: "bold"
+        });
+    });
+
+    // TASK 4: Show / Hide Element
+    $("#toggleBtn").click(function() {
+        $("#box").toggle();
+    });
+
+    // TASK 5: Create Element Dynamically
+    $("#addBtn").click(function() {
+        $("<p>New paragraph added dynamically!</p>").appendTo("#container");
+    });
+
+    // TASK 6: Remove Element on Click
+    $("#addRemBtn").click(function() {
+        const p = $("<p>Click me to remove</p>");
+        p.click(function() {
+            $(this).remove();
+        });
+        $("#remContainer").append(p);
+    });
+
+    // TASK 7: Input → Output
+    $("#showName").click(function() {
+        const name = $("#nameInput").val();
+        $("#output").text("Hello " + name + "!");
+    });
+
+    // TASK 8: Counter App
+    let count = 0;
+    $("#plus").click(function() {
+        count++;
+        $("#count").text(count);
+    });
+    $("#minus").click(function() {
+        count--;
+        $("#count").text(count);
+    });
+
+});
+</script>
+
+</body>
+</html>
